@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>catch my heart</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #ffffff;
+      color: #111111;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      line-height: 1.9;
+      overflow: hidden;
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: #ffffff;
+      overflow: hidden;
+      transition: opacity 760ms ease, visibility 760ms ease;
+    }
+
+    .intro.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .catch-text {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-block;
+      padding: 18px 22px;
+      font-size: clamp(22px, 6vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      color: #111111;
+      animation: crazyPulse 0.72s infinite steps(2, end), sillyRotate 1.4s infinite ease-in-out;
+      transition:
+        left 260ms cubic-bezier(.2,.9,.25,1.15),
+        top 260ms cubic-bezier(.2,.9,.25,1.15),
+        color 160ms ease;
+    }
+
+    .catch-text.feedback {
+      color: #e60023;
+    }
+
+    .catch-text.caught {
+      animation: caughtPop 560ms ease forwards;
+      color: #e60023;
+    }
+
+    @keyframes crazyPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.82);
+      }
+      20% {
+        transform: translate(-50%, -50%) scale(1.34);
+      }
+      45% {
+        transform: translate(-50%, -50%) scale(0.76);
+      }
+      70% {
+        transform: translate(-50%, -50%) scale(1.18);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(0.92);
+      }
+    }
+
+    @keyframes sillyRotate {
+      0%, 100% {
+        rotate: -4deg;
+      }
+      25% {
+        rotate: 5deg;
+      }
+      50% {
+        rotate: -7deg;
+      }
+      75% {
+        rotate: 3deg;
+      }
+    }
+
+    @keyframes caughtPop {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+      45% {
+        transform: translate(-50%, -50%) scale(1.34) rotate(-3deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(0.72) rotate(6deg);
+        opacity: 0;
+      }
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      overflow: auto;
+      background: #ffffff;
+      opacity: 0;
+      transition: opacity 900ms ease;
+    }
+
+    .page.show {
+      display: block;
+      opacity: 1;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 50px 28px 70px;
+      background: #ffffff;
+      min-height: 100vh;
+    }
+
+    .letter {
+      white-space: pre-wrap;
+      font-size: 16px;
+      line-height: 1.9;
+      word-break: keep-all;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 1000ms ease 200ms, transform 1000ms ease 200ms;
+    }
+
+    .page.show .letter {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .catch-text {
+        font-size: clamp(22px, 7vw, 34px);
+        padding: 16px 18px;
+      }
+
+      main {
+        padding: 36px 22px 56px;
+      }
+
+      .letter {
+        font-size: 15.5px;
+        line-height: 1.85;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .catch-text {
+        animation: none;
+      }
+      .letter {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="intro" id="intro">
+    <div class="catch-text" id="catchText" role="button" tabindex="0">자인이의 맘을 잡아봐요</div>
+  </section>
+
+  <section class="page" id="page">
+    <main>
+      <div class="letter">팀장님 안녕하세요.
+
+어떤 방식으로 전달해야 제 마음을 전하면서도 흔적은 남기지 않을 수 있을지 많이 고민해봤어요. 큐알코드 종이는 쓰레기통에 버리시면 됩니다.
+
+
+어느새 함께한 시간이 1년이 되었다는 게 너무 신기해요.
+사실 팀장님을 만나기 전에는 누군가를 이렇게까지 신경 쓰고, 그 사람의 기쁨에 함께 웃고, 그 사람의 걱정에 함께 마음 쓰게 될 거라고는 생각하지 못했어요.
+
+
+지난 1년 동안 행복했던 순간들도 많았고, 때로는 힘든 순간도 있었고 서로 맞춰가는 시간도 있었지만, 그래서 함께 보낸 시간들이 더 소중하고 진짜처럼 느껴지는 것 같아요.
+
+늘 함께 밥 먹고, 이야기 나누고, 평범하지만 특별한 하루들을 함께 만들어줘서 고마워요.
+그리고 제 고집과 투정, 가끔 쓸데없이 생각이 많아지는 모습까지 이해해주고 받아줘서 고마워요.
+
+
+스페인에서 잃어버렸던 지갑을 준비해봤어요. 사실 다른 디자인을 사고 싶었던 건 아니었겠죠?!
+이번에는 오래오래 저 대신 팀장님 곁에 함께했으면 좋겠어요.
+
+앞으로도 지금처럼 함께 더 많은 추억을 만들어 갈 수 있기를 바라요.
+
+                                                                                                          자인이</div>
+    </main>
+  </section>
+
+  <script>
+    const intro = document.getElementById("intro");
+    const page = document.getElementById("page");
+    const catchText = document.getElementById("catchText");
+
+    let attempts = 0;
+    let autoMoveTimer = null;
+    const baseText = "자인이의 맘을 잡아봐요";
+    const messages = ["앗, 놓쳤어요", "조금만 더요", "잡혔다 ❤️"];
+
+    function randomPosition() {
+      const rect = catchText.getBoundingClientRect();
+      const halfW = Math.max(rect.width / 2, 80);
+      const halfH = Math.max(rect.height / 2, 36);
+
+      const minX = halfW + 12;
+      const maxX = window.innerWidth - halfW - 12;
+      const minY = halfH + 18;
+      const maxY = window.innerHeight - halfH - 18;
+
+      const x = Math.random() * Math.max(maxX - minX, 1) + minX;
+      const y = Math.random() * Math.max(maxY - minY, 1) + minY;
+
+      catchText.style.left = x + "px";
+      catchText.style.top = y + "px";
+    }
+
+    function startAutoMove() {
+      stopAutoMove();
+      autoMoveTimer = setInterval(() => {
+        if (!catchText.classList.contains("feedback") && !catchText.classList.contains("caught")) {
+          randomPosition();
+        }
+      }, 680);
+    }
+
+    function stopAutoMove() {
+      if (autoMoveTimer) {
+        clearInterval(autoMoveTimer);
+        autoMoveTimer = null;
+      }
+    }
+
+    function resetText() {
+      catchText.textContent = baseText;
+      catchText.classList.remove("feedback");
+      startAutoMove();
+    }
+
+    function handleCatch() {
+      stopAutoMove();
+      attempts += 1;
+
+      if (attempts === 1) {
+        catchText.textContent = messages[0];
+        catchText.classList.add("feedback");
+        setTimeout(() => {
+          randomPosition();
+          setTimeout(resetText, 240);
+        }, 360);
+        return;
+      }
+
+      if (attempts === 2) {
+        catchText.textContent = messages[1];
+        catchText.classList.add("feedback");
+        setTimeout(() => {
+          randomPosition();
+          setTimeout(resetText, 240);
+        }, 360);
+        return;
+      }
+
+      catchText.textContent = messages[2];
+      catchText.classList.add("caught");
+      setTimeout(openLetter, 560);
+    }
+
+    function openLetter() {
+      stopAutoMove();
+      intro.classList.add("hidden");
+      page.classList.add("show");
+      document.body.style.overflow = "auto";
+
+      setTimeout(() => {
+        intro.style.display = "none";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 760);
+    }
+
+    catchText.addEventListener("click", handleCatch);
+    catchText.addEventListener("touchstart", (event) => {
+      event.preventDefault();
+      handleCatch();
+    }, { passive: false });
+
+    catchText.addEventListener("mouseenter", () => {
+      if (window.matchMedia("(hover: hover)").matches && attempts < 2) {
+        randomPosition();
+      }
+    });
+
+    catchText.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        handleCatch();
+      }
+    });
+
+    setTimeout(() => {
+      randomPosition();
+      startAutoMove();
+    }, 180);
+  </script>
+</body>
+</html>
